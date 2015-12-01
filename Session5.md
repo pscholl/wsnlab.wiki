@@ -1,5 +1,4 @@
-% Connecting (and Emulating) Contiki Nodes to a Network
-% WSN Lab Course 1516
+# Connecting (and Emulating) Contiki Nodes to a Network
 
  This tutorial is about connecting your own Contiki nodes to the outside world. This will help you in getting an understanding of IPv6 (and why you want to use it for WSNs), how it is implemented in Contiki and your Contiki-based software can be emulated on your local machine. For this we assume that you have a basic understanding of the [Linux Process Model](http://maemo.org/maemo_training_material/maemo4.x/html/maemo_Technology_Overview_Chinook/Chapter_01_The_Linux_System_Model.html), and of [IPv4/6 networking](http://tldp.org/HOWTO/html_single/Linux+IPv6-HOWTO/). You should already be familar with the [Contiki Build System](https://github.com/contiki-os/contiki/wiki/Contiki-Build-System), which is what you used with Cooja the last times.
 
