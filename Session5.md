@@ -9,45 +9,7 @@
 
  Contiki will be used as an emulated Linux process on this platform, i.e. as one of the applications. Contiki provides its own IPv6 stack and will not use the one provided by Linux. The minimal-net target provides connectivity to the Linux networking stack via a virtual networking device, called tap. This tap device is connected to the Linux networking stack on one side and to the Contiki stack on the other side, exchanging packets in a format that you would see on a real wire. This packet includes the MAC-header of standard ethernet. In this way the tap device emulates a "real" network connection. Compare this to the next figure.
 
-\begin{tikzpicture}[
-  node distance = 1.54em,
-  every node/.style = {draw,very thick,fill=white,rectangle,minimum width=13em,minimum height=1.5em},
-        half/.style = {draw,very thick,fill=white,rectangle,minimum width=6.5em,minimum height=1.5em}]
-  
-  \node                             (a_cpu)                       {x86 cpu};
-  \node[above of=a_cpu]             (a_nic)                       {tap dev};
-  \node[above of=a_nic]             (a_os)                        {linux};
-  \node[above of=a_os]              (a_app)                       {processes};
-  \node[half,anchor=south east]     (a_con) at (a_app.north east) {contiki};
-  \node[half,anchor=south west]     (a_pin) at (a_app.north west) {ping6};
-  \draw[<->,dashed] (a_pin.west) to [bend right] (a_nic);
-  \draw[<->,dashed] (a_nic.east) to [bend right] (a_con.east);
-
-
-  \node                             (b_cpu) at (5.75,0)              {x86 cpu};
-  \node[above of=b_cpu]             (b_nic)                       {tap dev};
-  \node[above of=b_nic]             (b_os)                        {linux};
-  \node[above of=b_os]              (b_app)                       {processes};
-  \node[half,anchor=south east]     (b_coo) at (b_app.north east) {cooja};
-  \node[half,above of=b_coo]        (b_ccpu)                      {mspsim};
-  \node[half,above of=b_ccpu]       (b_cnic)                      {cooja dev};
-  \node[half,above of=b_cnic]       (b_con)                       {contiki * n};
-  \node[half,anchor=south west]     (b_pin) at (b_app.north west) {ping6};
-  \draw[<->,dashed] (b_pin.west) to [bend right] (b_nic);
-  \draw[<->,dashed] (b_nic.east) to [bend right] (b_coo.east) to [bend right] (b_con.east);
-
-  \node                             (c_cpu) at (11.5,0)           {msp cpu};
-  \node[above of=c_cpu]             (c_nic)                       {radio};
-  \node[above of=c_nic]             (c_con)                       {contiki};
-
-  \node                             (d_cpu) at (11.5,2.2)         {x86 cpu};
-  \node[above of=d_cpu]             (d_os)                        {linux};
-  \node[above of=d_os]              (d_nic)                       {radio};
-  \node[above of=d_nic]             (d_con)                       {contiki};
-
-  \draw[<->,dashed] (c_nic.east) to [bend right] (d_nic.east);
-
-\end{tikzpicture}
+![The layers of different implementations](layers.png)
 
  The "tap" device, or virtual networking card, in a real device is a wireless networking chip. For this lab we will only look at networking chips which run the IEEE802.15.4 mac protocol. Like any other Medium-Access-Control protocol it defines how to access the medium, how to identify participanting nodes via the MAC-Address and specifies the transfer unit (TU). We will mostly look at the IPv6 suite of networking stacks built on top of this MAC-Layer (RIME is an alternative to IPv6, however incompatible with other OSes like Linux, Windows or Mac). For IEEE802.15.4 and IPv6 a special layer between MAC and IP-stack is neccessary, called 6lowpan. 6lowpan increases the supported single maximum transfer unit's (MTU) from 127 bytes to the 1.2kb required for IPv6 compliancy via fragmentation.
 
@@ -186,9 +148,25 @@ This instruct the Contiki build system to build the webserver, the ipv6 stack fo
 
 ## Step 1: Building a Hello World!
 
- Contiki really is a library with OS-like features (similar to most µC-OSes). So for compilation, you will always included the whole "OS" with your application and create the typical .hex file to directly upload to the µControllers memory. As you have already seen, there is no memory protection between "processes" and no preemptive multi-tasking. Only cooperative multi-tasking, with the neat little C-trick called proto-threads is there.
+ Contiki really is a library with OS-like features (similar to most µC-OSes). So for compilation, you will always included the whole "OS" with your application and create the typical .hex file to directly upload to the µControllers memory. As you have already seen, there is no memory protection between "processes" and no preemptive multi-tasking. Only cooperative multi-tasking, with the neat little C-trick called proto-threads is there. Porting contiki really is just getting a library to work on your platform. The minimum you need to do is provide a timer callback to drive the scheduler.
 
- Remember the target layout of the Contiki. For any target you compile for, there is a respective directory under platform/. In there you will the contiki-conf.h header file, which defines default options for 
+ Remember the target layout of the Contiki. For any target you compile for, there is a respective directory under platform/. In there you will the contiki-conf.h header file, which defines default options for building the contiki library and your application. You also find a Makefile that configures the build process, i.e. which compiler to use, which additional libraries to use, how to link the program, how to generate the .hex file and sometimes how to flash to the target. For the MSP430 target you can copy and modify either the sky or z1 platform files. You will need to create your own wsnedi/ platform directory and modify one of the existing platforms. Also important is the contiki-main.c file which defines the bootup-process of the platform.
+
+ Step 1 includes getting a .hex file flashed on your device with the GoodFET programmer, so copy over one of the existing platform and give it a shot...
+
+## Step 2: Getting the Timer to run
+
+ In this step you need to get contiki to work with the existing hardware by providing a timer module. So read up in the MSP430 datasheet about available timers and choose one for which you can generate an interrupt at 10-100Hz. Luckily somebody figured this out for the MSP430 devices already, so you just need to choose to include the right file from the cpu/msp430/fxxxx directory. The implementation can be found in the clock.c. The interrupt service routing there (ISR) provides the tick timer for driving the scheduler and system.
+
+ Now you should be able to build your first Contiki process, and debug that via JTAG. Note, neither a serial port nor any other form of output is routed on the wsnedi board from the msp430 CPU. The only connection is the SPI connection to the Edison, and the JTAG header to the GoodFET.
+
+## Step 3: Porting the Network Driver
+
+ Here you will need to start from scratch, as there is no contiki driver for the MRF89 or the DWM1000 modules on the wsnedi board. Again you need to configure the build to include your own network driver, which you can put under the platform/net/ directory. 
+
+## Step 4: Porting a PC Interface
+
+## Step 5: Testing
 
 # Additional Material
 

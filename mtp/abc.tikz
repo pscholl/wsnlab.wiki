@@ -1,0 +1,42 @@
+\documentclass{standalone}
+\usepackage{tikz}
+\begin{document}
+\begin{tikzpicture}[
+  node distance = 1.54em,
+  every node/.style = {draw,very thick,fill=white,rectangle,minimum width=13em,minimum height=1.5em},
+        half/.style = {draw,very thick,fill=white,rectangle,minimum width=6.5em,minimum height=1.5em}]
+  
+  \node                             (a_cpu)                       {x86 cpu};
+  \node[above of=a_cpu]             (a_nic)                       {tap dev};
+  \node[above of=a_nic]             (a_os)                        {linux};
+  \node[above of=a_os]              (a_app)                       {processes};
+  \node[half,anchor=south east]     (a_con) at (a_app.north east) {contiki};
+  \node[half,anchor=south west]     (a_pin) at (a_app.north west) {ping6};
+  \draw[<->,dashed] (a_pin.west) to [bend right] (a_nic);
+  \draw[<->,dashed] (a_nic.east) to [bend right] (a_con.east);
+
+
+  \node                             (b_cpu) at (5.75,0)              {x86 cpu};
+  \node[above of=b_cpu]             (b_nic)                       {tap dev};
+  \node[above of=b_nic]             (b_os)                        {linux};
+  \node[above of=b_os]              (b_app)                       {processes};
+  \node[half,anchor=south east]     (b_coo) at (b_app.north east) {cooja};
+  \node[half,above of=b_coo]        (b_ccpu)                      {mspsim};
+  \node[half,above of=b_ccpu]       (b_cnic)                      {cooja dev};
+  \node[half,above of=b_cnic]       (b_con)                       {contiki * n};
+  \node[half,anchor=south west]     (b_pin) at (b_app.north west) {ping6};
+  \draw[<->,dashed] (b_pin.west) to [bend right] (b_nic);
+  \draw[<->,dashed] (b_nic.east) to [bend right] (b_coo.east) to [bend right] (b_con.east);
+
+  \node                             (c_cpu) at (11.5,0)           {msp cpu};
+  \node[above of=c_cpu]             (c_nic)                       {radio};
+  \node[above of=c_nic]             (c_con)                       {contiki};
+
+  \node                             (d_cpu) at (11.5,2.2)         {x86 cpu};
+  \node[above of=d_cpu]             (d_os)                        {linux};
+  \node[above of=d_os]              (d_nic)                       {radio};
+  \node[above of=d_nic]             (d_con)                       {contiki};
+
+  \draw[<->,dashed] (c_nic.east) to [bend right] (d_nic.east);
+\end{tikzpicture}
+\end{document}
