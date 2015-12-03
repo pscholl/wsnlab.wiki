@@ -1,7 +1,4 @@
 # Welcome to the wsnlab wiki!
 
-The project goal of this course is to build a Distributed Pixel Network (DiPiNe). Based on the Edison [^1] with the Platypus and wsnedi daughterboard, we will build a network of sensor Nodes with an attached display.
+The project goal of this course is to build a Distributed Pixel Network (DisPixNet). Based on the Edison [^1] with the Platypus and wsnedi daughterboard, we will build a network of sensor nodes with an attached display and a large number of Sensors. This wiki is to provide information about the projects of each group and to collect information, gotchas and solutions.
 
-# Platform
-
- Edison+MSP430+Wifi+BT+UWB+SubGHz+Platypus
