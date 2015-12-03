@@ -5,6 +5,6 @@
 * [[session]]
   * [[Session5]]
   * [[Session6]]
-* [[porting | Session5]]
-* [[connecting]]
+* [[porting]]
+* [[connecting | Session5]]
 * [[messaging]]
