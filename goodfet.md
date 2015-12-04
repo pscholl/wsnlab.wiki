@@ -13,7 +13,7 @@
  As the first step gather all the required materials listed in table \ref{bom_tools}. You will want a nice clean desk, and already unpack all the SMD components as trash can built up quickly and will clutter your work area. Make sure your soldering iron and its cable is an easy to reach spot, and avoid cluttering the cable as you might accidentally burn something. If you can grab some extra lighting and turn on your soldering irons. They automatically turn off when resting in their stand. Components are kept in place and moved around with tweezers.
 
  reference  quantity   material    
--------------------------------------
+----------- ---------- --------------
              1          smd soldering station
              1 pair     tweezers
              some       solder
