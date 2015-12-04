@@ -130,5 +130,5 @@ You should see something similar on your machine. If not either the assembly wen
 
 
 ![The GoodFET schematic \label{schematic}](schematic.png)
-
 ![Bottom Layer Top View \label{pcb_bottom}](pcb_bottom.png)
+![Top Layer Top View \label{pcb_top}](pcb_top.png)
