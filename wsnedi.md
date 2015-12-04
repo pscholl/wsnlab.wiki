@@ -18,6 +18,6 @@
  [datasheet](http://www.ti.com/general/docs/lit/getliterature.tsp?genericPartNumber=msp430fr59691&fileType=pdf).
  An ultra low-power µC is included on the WSNEDI that can optionally be used instead of the Edison.
 
- It's only connection to the outside is via the JTAG controller, pin-out found on the schematic.
+ It's only connection to the outside is via the JTAG header, pin-out found on the schematic.
 
 
