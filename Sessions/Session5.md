@@ -58,7 +58,7 @@ This instruct the Contiki build system to build the webserver, the ipv6 stack fo
 
  This will not work. For the same reason, the linux kernel does not know where to reach nodes with a prefix of aaaa::, since the network is not known yet. As in IPv4 we can instruct the kernel about this however. In the abscene of any routers, which will route traffic to the aaaa:: network, we manually assign an aaaa:: address to the tap0 device:
 
-    $ sudo ifconfig inet6 add aaaa::68a6:21ff:fee0:578b/64
+    $ sudo ifconfig tap0 inet6 add aaaa::68a6:21ff:fee0:578b/64
 
  Note that the aaaa:: address, is constructed by simply replacing the link-local address prefix (fe80) of the Linux side with the global prefix (aaaa::).
 
