@@ -10,17 +10,28 @@
 
  DWM1000 | Edison | MSP430
  ------- | ------ | ------
-  RESET  |  GP46  |  P3.0 
-  IRQ    |  GP45  |  P4.7
   CLK    |  GP109 |  P2.4
   MISO   |  GP114 |  P2.6
   MOSI   |  GP115 |  P2.5
   CS     |  GP49  |  P3.3
+  RESET  |  GP46  |  P3.0 
+  IRQ    |  GP45  |  P4.7
 
 # MRF89 Sub-GHz module
 
  [datasheet](http://ww1.microchip.com/downloads/en/DeviceDoc/70651A.pdf). 
  A standard sub-ghz module that works on the [868MHz sub-band](http://www.embedded.com/design/real-world-applications/4415110/Utilizing-the-sub-1GHz-spectrum-for-the-Internet-of-Things). This is less crowded than the 2.4GHz band and provides better propagation characteristics. A Linux driver is available [here](https://github.com/basiliscos/c-mrf89xa).
+
+ MRF89   | Edison | MSP430
+ ------- | ------ | ------
+  CLK    |  GP109 |  P2.4
+  MISO   |  GP114 |  P2.6
+  MOSI   |  GP115 |  P2.5
+  CS     |  GP41  |  P3.3
+  CSC    |  GP48  |  P3.3
+  RESET  |  GP47  |  P3.0 
+  IRQ0   |  GP42  |  P4.7
+  IRQ1   |  GP40  |  P4.7
 
 # MSP430FR59691 µController
 
@@ -28,5 +39,10 @@
  An ultra low-power µC is included on the WSNEDI that can optionally be used instead of the Edison.
 
  It's only connection to the outside is via the JTAG header, pin-out found on the schematic.
+
+ Edison | MSP430 |
+ ------ | ------ | 
+  GP20  | P1.6   | I2C SDA
+  GP19  | P1.7   | I2C SCL
 
 
