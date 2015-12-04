@@ -17,7 +17,7 @@
     $ opkg install powertrace
     $ powertrace
 
- On the Edison you will only see wake-up time. On your Laptop you also see the number of watts each process and components consumes. This works by using the Coulomb Counter that you find in Laptop Batteries, i.e. the hardware component that provides the percentage of load left in your battery. By integrating this figure over time, the overall consumption is calculated. This is not very exact but gives a rough estimate for optimization and power debugging.
+ On the Edison you will only see wake-up time. On your Laptop you also see the number of watts each process and components consumes. This works by using the Coulomb Counter (also called Fuel Gauges) that you find in Laptop Batteries, i.e. the hardware component that provides the percentage of load left in your battery. By integrating this figure over time, the overall consumption is calculated. This is not very exact but gives a rough estimate for optimization and power debugging.
 
 # Energest for Contiki
 
