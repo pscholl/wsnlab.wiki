@@ -6,6 +6,6 @@
 
 # DWM100 Module
 
- It's an ultra-wideband wireless transceiver, capable of providing indoor localization with an accuracy of 10cm. It is connected via the SPI bus to both controllers.
+ It's an ultra-wideband wireless transceiver, capable of providing indoor localization with an accuracy of 10cm. It is connected via the SPI bus to both controllers. 
 
 
