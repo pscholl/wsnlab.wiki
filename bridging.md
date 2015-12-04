@@ -1,0 +1,15 @@
+ One possiblity to connect your simulated Contiki (and real) nodes to other IPv6 networks is via a Router. By configuring a second network (i.e. a different prefix), the route advertisment (radvd) and a few static routes you can direct IP traffic to your WSN. Alternatively you can setup up a network bridge - a node that simply copies packets between two interfaces. The only caveat is that you have to run the Edison in [AP mode](https://software.intel.com/en-us/getting-started-with-ap-mode-for-intel-edison-board).
+
+ So switch your Edison into AP mode. Then we create a new bridge interface and add the wlan0 and tap0, tap1 ... tapX interface of each emulated Contiki process to the bridge. If you Cooja or a real WSN device, the setup is exactly the same since these also communicate via the tap interface:
+
+    $ brctl addbr br0
+    $ brctl addif br0 wlan0
+    $ brctl addif br0 tap0
+    $ ifconfig br0 up          # start up the bridge
+
+ Now join the Wifi network with your local machine, join the aaaa::/64 network by statically configuring your network interface (with ifconfig on linux for example, or a dialog on windows). After that you should be able to ping6 and connect to the global IPv6 address Contiki tells you when you start the process, or the IPv6 addresses listed in Cooja. HINT: figure out a way to execute the above commands whenever a tap device is created.
+
+# Material
+
+[1]: http://bwachter.lart.info/linux/bridges.html
+[2]: https://communities.intel.com/thread/56094?start=0&tstart=0

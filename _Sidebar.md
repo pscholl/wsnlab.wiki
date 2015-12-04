@@ -7,4 +7,6 @@
   * [[Session6]]
 * [[porting]]
 * [[connecting | Session5]]
+* [[bridging]]
+* [[routing]]
 * [[messaging]]
