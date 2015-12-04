@@ -1,5 +1,3 @@
-# The GoodFET
-
  We soldered a special goodfet board, which can not be directly used to do analog-to-digital conversion (pins from the msp430 need to be soldered directly), but can be used a JTAG-tool for the msp430. The soldering guide is found below.
 
  The topic for today is the assembly of the GoodFET, MSP430-programming tool. It is an in-circuit programming tool than can be used for programming, debugging, as a limited oscilloscope and logic analyser. We will use this tool during the course for exactly these reason. Today you will manually assemble the PCB and the components, and put it into operation by using it for analysis.
@@ -15,7 +13,7 @@
  As the first step gather all the required materials listed in table \ref{bom_tools}. You will want a nice clean desk, and already unpack all the SMD components as trash can built up quickly and will clutter your work area. Make sure your soldering iron and its cable is an easy to reach spot, and avoid cluttering the cable as you might accidentally burn something. If you can grab some extra lighting and turn on your soldering irons. They automatically turn off when resting in their stand. Components are kept in place and moved around with tweezers.
 
  reference  quantity   material    
- ---------- ---------- --------------
+-------------------------------------
              1          smd soldering station
              1 pair     tweezers
              some       solder
@@ -29,8 +27,6 @@
  U1          1          FTDI serial converter chip
  U2          1          MSP430 µController
              1          7x2 socket strip
-        
- Table: bill of material (BOM) and necessary tools. \label{bom_tools}
 
  Keep the tip of your soldering iron clean by pushing it into soldering sponge. Solder will not heat properly on an unclean tip. Soldering works by using the soldering tip to heat up two metal parts. This means you like to put the tip on the metal parts of your components and the pads on your PCB at the same time. Then when both are heated you apply a little solder, which will turn fluid and connect both metal pads. This process usually does not take longer than 1-2 seconds. Too much heat can destroy components. Alternatively, you can apply flux to the PCB pads and the components, then apply a little solder onto the tip of iron. This will burn the flux which is already included in the solder. However if put the solder onto the PCB and components the additional flux will flow the solder to both pads. Again, try not to apply excessive heat to the pads. Also too much pressure destroys the tips, so stay relaxed.
 
@@ -40,19 +36,19 @@
 
 ## Soldering the FTDI and MSP430
 
-![three steps to a soldered FTDI](ftdi.pdf)
+![three steps to a soldered FTDI](ftdi.png)
 
  Soldering the ICs looks probably most intimidating, they are however the easiest to solder. Start by finding the pin 1 marking on the IC. This is usually a small dot in one of the corners of the chip. Now find the corresponding marking on the silkscreen of your PCB. For the FTDI this near the USB connector. Fill the pin 1 pad on the PCB with some solder, i.e.~apply some heat with the iron tip and put some solder on. Now grad the IC, heat up the pad again and quickly align it with pin 1 connected. Now apply some flux with the flux pen on all the pads. Now apply some solder to the tip of the iron. Don't wait too long and apply it to one of the unconnected pads. Repeat this step until all pads are connected. Check that all pins are really connected and that there are no short-circuits.
 
 ## Soldering the capacitors and resistors
 
-![soldering 0603 components, example with an LED](0603.pdf)
+![soldering 0603 components, example with an LED](0603.png)
 
  The next step is to solder the caps and resistors. There are not polarized, so you can populate any way you want (even upside-down). Again, apply some solder to one pad first. Then heat it up again, pushing one half of the component in. After the solder has cooled down, you will probably see that there is some space left between PCB and component. In this case put the tweezers on top of the components, heat up the pad again, and apply some pressure to the component, firmly pushing it into place. Then apply solder to the other pad. Again make sure to heat both the pad on the component and the PCB at the same time.
 
 ## Soldering the LEDs
 
-![getting the orientation of the LED right](led.pdf)
+![getting the orientation of the LED right](led.png)
 
  The process for soldering the LEDs is the same as for the caps. With one important difference: LEDs have a polarity. The ground connection of the LED is marked on silk screen with a dotted line. On the bottom of the LEDs you will see a small arrow. The thicker part of this arrow has to match the dotted line. So make sure you watch the orientation of your LEDs while populating them.
 
@@ -133,9 +129,6 @@ You should see something similar on your machine. If not either the assembly wen
  That's it, you fully assembled and put into operation your first MSP430 programming and debugging tool.
 
 
-![The GoodFET schematic \label{schematic}](schematic.pdf)
+![The GoodFET schematic \label{schematic}](schematic.png)
 
-![Bottom Layer Top View \label{pcb_bottom}](pcb_bottom.pdf)
-
-![Bottom Layer Top View \label{pcb_top}](pcb_top.pdf)
-
+![Bottom Layer Top View \label{pcb_bottom}](pcb_bottom.png)
