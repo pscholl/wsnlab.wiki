@@ -12,21 +12,21 @@
 
  As the first step gather all the required materials listed in table \ref{bom_tools}. You will want a nice clean desk, and already unpack all the SMD components as trash can built up quickly and will clutter your work area. Make sure your soldering iron and its cable is an easy to reach spot, and avoid cluttering the cable as you might accidentally burn something. If you can grab some extra lighting and turn on your soldering irons. They automatically turn off when resting in their stand. Components are kept in place and moved around with tweezers.
 
- reference  quantity   material    
------------ ---------- --------------
-             1          smd soldering station
-             1 pair     tweezers
-             some       solder
-             1          flux pen
- R1          1          0603 82Ohms resistors
- R2          1          0603 330Ohms resistors
- C1,C2       2          0603 0.1µF capacitors
- RX          1          0603 green LED
- TX          1          0603 amber LED
- L1          1          0603 blue LED
- U1          1          FTDI serial converter chip
- U2          1          MSP430 µController
-             1          7x2 socket strip
+ reference  |   quantity  |   material    
+----------- |  ---------- |  -----------
+            |   1         |   smd soldering station
+            |   1 pair    |   tweezers
+            |   some      |   solder
+            |   1         |   flux pen
+ R1         |   1         |   0603 82Ohms resistors
+ R2         |   1         |   0603 330Ohms resistors
+ C1,C2      |   2         |   0603 0.1µF capacitors
+ RX         |   1         |   0603 green LED
+ TX         |   1         |   0603 amber LED
+ L1         |   1         |   0603 blue LED
+ U1         |   1         |   FTDI serial converter chip
+ U2         |   1         |   MSP430 µController
+            |   1         |   7x2 socket strip
 
  Keep the tip of your soldering iron clean by pushing it into soldering sponge. Solder will not heat properly on an unclean tip. Soldering works by using the soldering tip to heat up two metal parts. This means you like to put the tip on the metal parts of your components and the pads on your PCB at the same time. Then when both are heated you apply a little solder, which will turn fluid and connect both metal pads. This process usually does not take longer than 1-2 seconds. Too much heat can destroy components. Alternatively, you can apply flux to the PCB pads and the components, then apply a little solder onto the tip of iron. This will burn the flux which is already included in the solder. However if put the solder onto the PCB and components the additional flux will flow the solder to both pads. Again, try not to apply excessive heat to the pads. Also too much pressure destroys the tips, so stay relaxed.
 
