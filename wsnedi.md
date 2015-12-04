@@ -8,6 +8,15 @@
 
  [datasheet](http://www.decawave.com/sites/default/files/product-pdf/dwm1000-product-brief.pdf) It's an ultra-wideband wireless transceiver, capable of providing indoor localization with an accuracy of 10cm. It is connected via the SPI bus to both controllers. An Arduino driver is available [here](https://github.com/thotro/arduino-dw1000). [Decawave](http://www.decawave.com/) also provides reference implementations. For the full datasheet and reference implementation you need to register at decawave.com or use [http://bugmenot.com](bugmenot.com).
 
+ DWM1000 | Edison | MSP430
+ ------- | ------ | ------
+  RESET  |  GP46  |  P3.0 
+  IRQ    |  GP45  |  P4.7
+  CLK    |  GP109 |  P2.4
+  MISO   |  GP114 |  P2.6
+  MOSI   |  GP115 |  P2.5
+  CS     |  GP49  |  P3.3
+
 # MRF89 Sub-GHz module
 
  [datasheet](http://ww1.microchip.com/downloads/en/DeviceDoc/70651A.pdf). 
