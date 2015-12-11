@@ -4,3 +4,20 @@
 * AMS [TSL2584TSV](http://ams.com/eng/Products/Light-Sensors/Ambient-Light-Sensor-ALS/TSL2584TSV) Ambient Visible/IR Light Sensor
 * Maxim [MAX17043](https://www.maximintegrated.com/en/datasheet/index.mvp/id/6546) Battery Gauge
 * Sharp [LS013B7DH03](http://www.sharpmemorylcd.com/1-28-inch-memory-lcd.html) 128x128 Low-Power Display
+
+
+## Getting started with the display
+There is already a C driver for the display: [LcdDriver](https://github.com/pscholl/wsnlab/tree/master/platypus/firmware/LcdDriver)
+
+These can be used like this:
+
+    HAL_LCD_initDisplay();
+    tContext g_sContext;
+    Graphics_initContext(&g_sContext, &g_sharp96x96LCD);
+    Graphics_setForegroundColor(&g_sContext, ClrWhite);
+    Graphics_setBackgroundColor(&g_sContext, ClrBlack);
+    Graphics_setFont(&g_sContext, &g_sFontFixed6x8);
+    Graphics_clearDisplay(&g_sContext);
+    Graphics_flushBuffer(&g_sContext);
+    Graphics_drawLine(&g_sContext,118,11,126,11);
+    
