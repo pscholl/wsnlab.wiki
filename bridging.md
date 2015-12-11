@@ -9,6 +9,10 @@
 
  Now join the Wifi network with your local machine, join the aaaa::/64 network by statically configuring your network interface (with ifconfig on linux for example, or a dialog on windows). After that you should be able to ping6 and connect to the global IPv6 address Contiki tells you when you start the process, or the IPv6 addresses listed in Cooja. HINT: figure out a way to execute the above commands whenever a tap device is created.
 
+# Getting around the AP limitations
+
+ Bridging in Client mode is not possible because of [[reasons | https://wiki.openwrt.org/doc/howto/clientmode#bridged_client_mode_issues]]. Maybe this is possible in Ad-Hoc mode? Or enabling [[WDS Mode | https://wiki.openwrt.org/doc/howto/clientmode#solution_using_wds]].
+
 # Material
 
 [1]: http://bwachter.lart.info/linux/bridges.html
