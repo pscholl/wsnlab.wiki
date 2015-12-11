@@ -19,5 +19,7 @@ These can be used like this:
     Graphics_setFont(&g_sContext, &g_sFontFixed6x8);
     Graphics_clearDisplay(&g_sContext);
     Graphics_flushBuffer(&g_sContext);
-    Graphics_drawLine(&g_sContext,118,11,126,11);
+    Graphics_drawLine(&g_sContext,118,11,126,11); // example for a line
+    Graphics_drawString(&g_sContext, "hello world", AUTO_STRING_LENGTH, 40, 40, OPAQUE_TEXT); // example for text
+
     
