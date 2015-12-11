@@ -11,7 +11,15 @@
 
 # Getting around the AP limitations
 
- Bridging in Client mode is not possible because of [[reasons | https://wiki.openwrt.org/doc/howto/clientmode#bridged_client_mode_issues]]. Maybe this is possible in Ad-Hoc mode? Or enabling [[WDS Mode | https://wiki.openwrt.org/doc/howto/clientmode#solution_using_wds]]. Also the Ethernet Bridging Howto [3 | https://openvpn.net/index.php/open-source/documentation/miscellaneous/76-ethernet-bridging.html] might be useful.
+ Bridging in Client mode is not possible because of [[reasons | https://wiki.openwrt.org/doc/howto/clientmode#bridged_client_mode_issues]]. 
+
+Maybe this is possible in Ad-Hoc mode? 
+
+Or enabling [[WDS Mode | https://wiki.openwrt.org/doc/howto/clientmode#solution_using_wds]]. You can enable WDS mode with the 'iw' tool:
+
+    iw wlan0 set 4addr on
+
+Also the Ethernet Bridging Howto [[3 | https://openvpn.net/index.php/open-source/documentation/miscellaneous/76-ethernet-bridging.html]] might contain useful information.
 
 # Material
 
