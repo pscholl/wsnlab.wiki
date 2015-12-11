@@ -23,6 +23,6 @@ Also the Ethernet Bridging Howto [[3 | https://openvpn.net/index.php/open-source
 
 # Material
 
-[1]: http://bwachter.lart.info/linux/bridges.html
-[2]: https://communities.intel.com/thread/56094?start=0&tstart=0
-[3]: https://openvpn.net/index.php/open-source/documentation/miscellaneous/76-ethernet-bridging.html
+1. http://bwachter.lart.info/linux/bridges.html
+2. https://communities.intel.com/thread/56094?start=0&tstart=0
+3. https://openvpn.net/index.php/open-source/documentation/miscellaneous/76-ethernet-bridging.html
