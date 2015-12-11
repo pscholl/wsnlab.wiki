@@ -69,6 +69,10 @@ and recomplile the webserver6 sample. Then start the minimal-net webserver6:
 
  for example.
 
+# Connecting multiple Nodes
+
+ Maybe use RPL to dynamically build routes to each WSN node, i.e. have one default router for a single prefix and let RPL built single node routing rules for each node. This way all traffic will go through the default router. This means there will be one central router, the RPL DAG head which knows how to route to each WSN node.
+
 # Material
 
 [1]: http://www.tldp.org/HOWTO/Software-Building-HOWTO.html
