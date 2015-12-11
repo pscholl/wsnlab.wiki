@@ -9,3 +9,4 @@
 * [[messaging]]
 * [[energy | Session6]]
 * [[designs]]
+* [[ubilinux | Ubilinux-OS-for-Edison]]
