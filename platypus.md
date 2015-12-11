@@ -21,6 +21,6 @@ These can be used like this:
     Graphics_flushBuffer(&g_sContext);
     Graphics_drawLine(&g_sContext,118,11,126,11); // example for a line
     Graphics_drawCircle(&g_sContext, 50, 50, 20); // example for a circle
-    Graphics_drawString(&g_sContext, "hello world", 12, 40, 40, OPAQUE_TEXT); // example for text
+    Graphics_drawString(&g_sContext, "hello world", 12, 40, 40, OPAQUE_TEXT); // some text
 
     
