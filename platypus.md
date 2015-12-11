@@ -5,6 +5,9 @@
 * Maxim [MAX17043](https://www.maximintegrated.com/en/datasheet/index.mvp/id/6546) Battery Gauge
 * Sharp [LS013B7DH03](http://www.sharpmemorylcd.com/1-28-inch-memory-lcd.html) 128x128 Low-Power Display
 
+## Testing the sensors
+There is a script that automatically tests all attached sensors that might help you to debug particular problems:
+[test script](https://github.com/pscholl/wsnlab/blob/master/platypus/firmware/test.sh)
 
 ## Getting started with the display
 There are already C drivers for the display: [LcdDriver](https://github.com/pscholl/wsnlab/tree/master/platypus/firmware/LcdDriver), 
