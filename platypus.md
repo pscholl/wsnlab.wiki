@@ -7,7 +7,9 @@
 
 
 ## Getting started with the display
-There is already a C driver for the display: [LcdDriver](https://github.com/pscholl/wsnlab/tree/master/platypus/firmware/LcdDriver)
+There are already C drivers for the display: [LcdDriver](https://github.com/pscholl/wsnlab/tree/master/platypus/firmware/LcdDriver)
+that use a minimal graphics library: 
+[grlib](https://github.com/pscholl/wsnlab/tree/master/platypus/firmware/GrLib) 
 
 Which can be used like this:
 
@@ -23,4 +25,5 @@ Which can be used like this:
     Graphics_drawCircle(&g_sContext, 50, 50, 20); // example for a circle
     Graphics_drawString(&g_sContext, "hello world", 12, 40, 40, OPAQUE_TEXT); // some text
     Graphics_flushBuffer(&g_sContext);
+
     
