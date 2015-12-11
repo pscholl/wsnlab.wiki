@@ -7,7 +7,7 @@
 
 
 ## Getting started with the display
-There are already C drivers for the display: [LcdDriver](https://github.com/pscholl/wsnlab/tree/master/platypus/firmware/LcdDriver)
+There are already C drivers for the display: [LcdDriver](https://github.com/pscholl/wsnlab/tree/master/platypus/firmware/LcdDriver), 
 that use a minimal graphics library: 
 [grlib](https://github.com/pscholl/wsnlab/tree/master/platypus/firmware/GrLib) 
 
