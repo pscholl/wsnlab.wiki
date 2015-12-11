@@ -9,7 +9,7 @@
 ## Getting started with the display
 There is already a C driver for the display: [LcdDriver](https://github.com/pscholl/wsnlab/tree/master/platypus/firmware/LcdDriver)
 
-These can be used like this:
+Which can be used like this:
 
     HAL_LCD_initDisplay();
     tContext g_sContext;
