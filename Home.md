@@ -5,4 +5,5 @@ The project goal of this course is to build a Distributed Pixel Network (DisPixN
 ## Additional repositories
 
 with some tools for the wsnlab: https://github.com/sboettcher/edirepo
+
 and a few more: http://alextgalileo.altervista.org/index.html
