@@ -4,6 +4,7 @@
 * AMS [TSL2584TSV](http://ams.com/eng/Products/Light-Sensors/Ambient-Light-Sensor-ALS/TSL2584TSV) Ambient Visible/IR Light Sensor
 * Maxim [MAX17043](https://www.maximintegrated.com/en/datasheet/index.mvp/id/6546) Battery Gauge
 * Sharp [LS013B7DH03](http://www.sharpmemorylcd.com/1-28-inch-memory-lcd.html) 128x128 Low-Power Display [(Datasheet)](http://www.mouser.com/ds/2/365/LS013B7DH03%20SPEC_SMA-224806.pdf)
+* or the Sharp [LS013B4DN04](http://www.sharpmemorylcd.com/resources/LS013B4DN04_Application_Info.pdf) 96x96 display
 
 ## Testing the sensors
 There is a script that automatically tests all attached sensors that might help you to debug particular problems:
