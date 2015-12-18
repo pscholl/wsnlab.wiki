@@ -13,9 +13,9 @@
 
  Bridging in Client mode is not possible because of [[reasons | https://wiki.openwrt.org/doc/howto/clientmode#bridged_client_mode_issues]]. 
 
-Maybe this is possible in Ad-Hoc mode? 
+Maybe this is possible in Ad-Hoc mode? -> No. 
 
-Or enabling [[WDS Mode | https://wiki.openwrt.org/doc/howto/clientmode#solution_using_wds]]. You can enable WDS mode with the 'iw' tool:
+Or enabling [[WDS Mode | https://wiki.openwrt.org/doc/howto/clientmode#solution_using_wds]]. You can enable WDS mode with the 'iw' tool: [[Download | http://repo.opkg.net/edison/repo/core2-32/iw_3.15-r0_core2-32.ipk]] from [[AlexT's Galileo & Edison pages | http://alextgalileo.altervista.org/index.html]]
 
     iw wlan0 set 4addr on
 
