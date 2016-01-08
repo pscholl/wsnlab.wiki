@@ -1,6 +1,7 @@
 * [[Home]]
 * platforms
   * [[wsnedi]]
+  * [[edison]]
   * [[platypus]]
 * networking
   * [[connecting | Session5]]
