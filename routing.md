@@ -73,9 +73,35 @@ and recomplile the webserver6 sample. Then start the minimal-net webserver6:
 
  Maybe use RPL to dynamically build routes to each WSN node, i.e. have one default router for a single prefix and let RPL built single node routing rules for each node. This way all traffic will go through the default router. This means there will be one central router, the RPL DAG head which knows how to route to each WSN node.
 
+# Hickups, Gotchas and Random Obervations
+
+## RA are not accepted in forwarding mode per default on linux
+
+ Per default, Linux does not accept any RA while in forwarding (router) mode. To enable this anyways use:
+
+    echo 2 > /proc/sys/net/ipv6/conf/wlan0/accept_ra
+
+ More info here[[3 || https://www.kernel.org/doc/Documentation/networking/ip-sysctl.txt]]. This is however not strictly neccesary.
+
+## default contiki configuration
+
+ The default contiki configuration (for the minimal-net target) assumes the aaaa:: prefix for the tap0 link. This is a hard-coded configuration that needs to be disabled when using radvd for configuring the tap0 link. If you see a segfault, this is likely to be the problem. To fix change the 'platforms/minimal-net/contiki-main.c' file starting from line 305 to:
+
+      //if(!uip_ds6_prefix_add(&ipaddr, UIP_DEFAULT_PREFIX_LEN, 0)) {
+      //  fprintf(stderr,"uip_ds6_prefix_add() failed.\n");
+      //  exit(EXIT_FAILURE);
+      //}
+      #endif /* UIP_CONF_ROUTER */
+
+      uip_ds6_set_addr_iid(&ipaddr, &uip_lladdr);
+      //uip_ds6_addr_add(&ipaddr, 0, ADDR_AUTOCONF);
+
+I.e. uncomment the static configuration of the aaaa:: prefix and adding the ip address.
+
 # Material
 
 [1]: http://www.tldp.org/HOWTO/Software-Building-HOWTO.html
 [2]: http://www.litech.org/radvd/
+[3]: https://www.kernel.org/doc/Documentation/networking/ip-sysctl.txt
 
 

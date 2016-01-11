@@ -9,7 +9,18 @@
 
  Now join the Wifi network with your local machine, join the aaaa::/64 network by statically configuring your network interface (with ifconfig on linux for example, or a dialog on windows). After that you should be able to ping6 and connect to the global IPv6 address Contiki tells you when you start the process, or the IPv6 addresses listed in Cooja. HINT: figure out a way to execute the above commands whenever a tap device is created.
 
+ You can confirm that this works by having your webserver example started and running this ping6 command on any connected machine:
+
+    ping6 fe80::206:98ff:fe00:232%wlan0
+    PING fe80::206:98ff:fe00:232%wlan0(fe80::206:98ff:fe00:232) 56 data bytes
+    64 bytes from fe80::206:98ff:fe00:232: icmp_seq=2 ttl=64 time=7.97 ms
+    64 bytes from fe80::206:98ff:fe00:232: icmp_seq=3 ttl=64 time=11.6 ms
+    64 bytes from fe80::206:98ff:fe00:232: icmp_seq=4 ttl=64 time=18.4 ms
+    64 bytes from fe80::206:98ff:fe00:232: icmp_seq=5 ttl=64 time=7.14 ms
+
 # Getting around the AP limitations
+
+ Needs more resarch, only AP mode seems to work right now.
 
  Bridging in Client mode is not possible because of [[reasons | https://wiki.openwrt.org/doc/howto/clientmode#bridged_client_mode_issues]]. 
 
@@ -17,7 +28,7 @@ Maybe this is possible in Ad-Hoc mode? -> No.
 
 Or enabling [[WDS Mode | https://wiki.openwrt.org/doc/howto/clientmode#solution_using_wds]]. You can enable WDS mode with the 'iw' tool ([[Download | http://repo.opkg.net/edison/repo/core2-32/iw_3.15-r0_core2-32.ipk]] from [[AlexT's Galileo & Edison pages | http://alextgalileo.altervista.org/index.html]]):
 
-    iw wlan0 set 4addr on
+    iw wlan0 set 4addr on   # also does not work
 
 Also the Ethernet Bridging Howto [[3 | https://openvpn.net/index.php/open-source/documentation/miscellaneous/76-ethernet-bridging.html]] might contain useful information.
 
