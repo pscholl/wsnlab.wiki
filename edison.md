@@ -57,16 +57,16 @@ The current Yocto image comes preconfigured with many useful packages and a basi
 where each line represents an additional source for opkg to look for packages. A good source for a lot of useful software is [AlexT's Edison repo](http://alextgalileo.altervista.org/edison-package-repo-configuration-instructions.html).  
 Add
 
-    src/gz all http://repo.opkg.net/edison/repo/all
-    src/gz edison http://repo.opkg.net/edison/repo/edison
-    src/gz core2-32 http://repo.opkg.net/edison/repo/core2-32
+    src/gz at_all http://repo.opkg.net/edison/repo/all
+    src/gz at_edison http://repo.opkg.net/edison/repo/edison
+    src/gz at_core2-32 http://repo.opkg.net/edison/repo/core2-32
 
 to your `base-feeds.conf` and run `opkg update`.
 
 Additionally we have started maintaining a [package repository](https://github.com/sboettcher/edirepo) of our own, where we can add or own software binaries or prebuilt software packages that might not be available elsewhere.  
 Add
 
-    src/gz edirepo https://github.com/sboettcher/edirepo/raw/master
+    src/gz sb_edirepo https://github.com/sboettcher/edirepo/raw/master
 
 to your `base-feeds.conf` and run `opkg update`.
 
@@ -82,7 +82,7 @@ It should be ready to use on the Yocto image, and can be updated with `opkg inst
 
 For the lab, the [C/C++ API](http://iotdk.intel.com/docs/master/mraa/) is especially interesting. Note the sentence "The C++ classes directly wrap the C API and provide a near 1:1 mapping of functionality." Meaning that nearly all of the C++ classes simply call the respective C functions.
 
-TBC
+For some example code, see the [platypus](https://github.com/pscholl/wsnlab/wiki/platypus) page.
 
 
 
@@ -125,7 +125,7 @@ For Linux:
 ### Useful Software Packages
 Since the Yocto image does not include some common software, here are some I found useful in working on the edison:
 
-    opkg install git vim nano less bash make coreutils core-buildessential htop cronie
+    opkg install git vim nano less bash make coreutils packagegroup-core-buildessential htop cronie
 
 You need to have opkg configured according to section [3. Package Control](#3-package-control).
 
