@@ -42,6 +42,8 @@ Note: If you have the smaller 96px version of the display, use the `Sharp96x96.h
 
         Graphics_flushBuffer(&g_sContext); // flush the changes (draws)
         printf("Done\n");
+
+        return 0;
     }
 
 In a directory structure like this:
@@ -60,4 +62,46 @@ compile the program with:
     gcc -IGrLib/grlib -ILcdDriver -lmraa -o dsptest dsptest.o LcdDriver/LcdDriver.c LcdDriver/Sharp128x128.c GrLib/fonts/fontfixed6x8.c GrLib/grlib/context.c GrLib/grlib/display.c GrLib/grlib/line.c GrLib/grlib/circle.c GrLib/grlib/string.c
 
 ## Getting started with the IMU
-TBC
+Make yourself familiar with the IMU [datasheet](http://43zrtwysvxb2gf29r5o0athu.wpengine.netdna-cdn.com/wp-content/uploads/2015/02/MPU-9250-Datasheet.pdf) and especially the [register map](http://43zrtwysvxb2gf29r5o0athu.wpengine.netdna-cdn.com/wp-content/uploads/2015/02/MPU-9250-Register-Map.pdf)!
+
+Some example C code that uses [mraa](http://iotdk.intel.com/docs/master/mraa/) to reset the IMU and read the current accelerometer values:
+
+    #include "mraa.h"
+
+    int main (int argc, const char* argv[]) {
+        // init i2c comms
+        mraa_i2c_context i2c = mraa_i2c_init(1);
+        mraa_i2c_address(i2c, 0x68);
+        uint8_t rx_tx_buf[2];
+
+        // reset
+        rx_tx_buf[0] = 0x6B; // power management 1
+        rx_tx_buf[1] = 0x80; // set reset bit
+        mraa_i2c_write(i2c, rx_tx_buf, 2);
+        usleep(200000); // wait for reset
+
+        // wakeup
+        rx_tx_buf[0] = 0x6B; // power management 1
+        rx_tx_buf[1] = 0x00; // unset sleep bit
+        mraa_i2c_write(i2c, rx_tx_buf, 2);
+
+        usleep(200000); // wait for new measurements
+
+        // read raw accelerometer values
+        uint16_t ax_raw = mraa_i2c_read_word_data(i2c, 0x3B);
+        uint16_t ay_raw = mraa_i2c_read_word_data(i2c, 0x3D);
+        uint16_t az_raw = mraa_i2c_read_word_data(i2c, 0x3F);
+
+        // convert to g
+        float ax = ax_raw / 16384.0;
+        float ay = ay_raw / 16384.0;
+        float az = az_raw / 16384.0;
+
+        printf("X: %f\n", ax);
+        printf("Y: %f\n", ay);
+        printf("Z: %f\n", az);
+
+        return 0;
+    }
+
+Compile with `gcc -lmraa imutest.c -o imutest`.
