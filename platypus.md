@@ -88,9 +88,17 @@ Some example C code that uses [mraa](http://iotdk.intel.com/docs/master/mraa/) t
         usleep(200000); // wait for new measurements
 
         // read raw accelerometer values
-        uint16_t ax_raw = mraa_i2c_read_word_data(i2c, 0x3B);
-        uint16_t ay_raw = mraa_i2c_read_word_data(i2c, 0x3D);
-        uint16_t az_raw = mraa_i2c_read_word_data(i2c, 0x3F);
+        uint8_t ax_rawH = mraa_i2c_read_byte_data(i2c, 0x3B);
+        uint8_t ax_rawL = mraa_i2c_read_byte_data(i2c, 0x3C);
+        uint8_t ay_rawH = mraa_i2c_read_byte_data(i2c, 0x3D);
+        uint8_t ay_rawL = mraa_i2c_read_byte_data(i2c, 0x3E);
+        uint8_t az_rawH = mraa_i2c_read_byte_data(i2c, 0x3F);
+        uint8_t az_rawL = mraa_i2c_read_byte_data(i2c, 0x40);
+
+        // convert high and low bytes to signed 16-bit integers
+        int16_t ax_raw = (int16_t) ((ax_rawH<<8) + ax_rawL);
+        int16_t ay_raw = (int16_t) ((ay_rawH<<8) + ay_rawL);
+        int16_t az_raw = (int16_t) ((az_rawH<<8) + az_rawL);
 
         // convert to g
         float ax = ax_raw / 16384.0;
