@@ -6,6 +6,13 @@
 * Sharp [LS013B7DH03](http://www.sharpmemorylcd.com/1-28-inch-memory-lcd.html) 128x128 Low-Power Display [(Datasheet)](http://www.mouser.com/ds/2/365/LS013B7DH03%20SPEC_SMA-224806.pdf)
 * or the Sharp [LS013B4DN04](http://www.sharpmemorylcd.com/resources/LS013B4DN04_Application_Info.pdf) 96x96 display
 
+
+## Board schematic
+
+![platypus_schematic](platypus_sch_small.png)
+
+Note: In order to use the interrupt functionalities of the sensors, you may have to solder connections at the interrupt jumpers (J_IMU, J_BAT, J_ALS).
+
 ## Testing the sensors
 There is a script that automatically tests all attached sensors that might help you to debug particular problems:  
 setup according to [edison/package-control](https://github.com/pscholl/wsnlab/wiki/edison#3-package-control), then
