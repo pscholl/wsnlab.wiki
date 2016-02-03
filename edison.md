@@ -32,7 +32,7 @@ Note 2: If you don't use this method to install the image, the Edisons internal 
 
 1. Assemble the Edison with the Mini Breakout Board. Refer to the Hardware Guide if necessary.
 2. On the Download page, download the "Yocto complete image" (currently Release 2.1) and extract it on your PC.
-3. In the extracted folder, run `./flashall.sh` to begin flashing the software to the edison.
+3. In the extracted folder, run `sudo ./flashall.sh` to begin flashing the software to the edison.
 4. When prompted, connect the Breakout Board with attached Edison via *both* USB cables to your PC.
 5. The script should recognize the board and continue the installation. Follow on-screen instructions.
 6. When finished, the Edison automatically reboots, which might take some time the first time after flashing.
