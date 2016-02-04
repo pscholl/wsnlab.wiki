@@ -5,5 +5,13 @@ The project goal of this course is to build a Distributed Pixel Network (DisPixN
 ## Additional repositories
 
 with some tools for the wsnlab: https://github.com/sboettcher/edirepo
-
 and a few more: http://alextgalileo.altervista.org/index.html
+
+Simply add these lines to /etc/pkg/base-feeds.conf:
+
+    src/gz all http://repo.opkg.net/edison/repo/all                
+    src/gz edison http://repo.opkg.net/edison/repo/edison          
+    src/gz core2-32 http://repo.opkg.net/edison/repo/core2-32      
+    src/gz edirepo https://github.com/sboettcher/edirepo/raw/master
+
+end run ```opkg update```
