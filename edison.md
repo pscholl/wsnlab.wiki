@@ -125,7 +125,7 @@ For Linux:
 ### Useful Software Packages
 Since the Yocto image does not include some common software, here are some I found useful in working on the edison:
 
-    opkg install git vim nano less bash make coreutils packagegroup-core-buildessential htop cronie
+    opkg install git vim nano less bash make coreutils packagegroup-core-buildessential htop cronie diffutils
 
 You need to have opkg configured according to section [3. Package Control](#3-package-control).
 
