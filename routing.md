@@ -96,7 +96,8 @@ and recomplile the webserver6 sample. Then start the minimal-net webserver6:
       uip_ds6_set_addr_iid(&ipaddr, &uip_lladdr);
       //uip_ds6_addr_add(&ipaddr, 0, ADDR_AUTOCONF);
 
-I.e. uncomment the static configuration of the aaaa:: prefix and adding the ip address.
+I.e. uncomment the static configuration of the aaaa:: prefix and adding the ip address. If you like to use a static configuration use the `uip_ds6_defrt_add(ipaddr, lifetime)` to add the default route.
+
 
 # Material
 

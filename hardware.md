@@ -1,3 +1,6 @@
+# The Wsnlab Hardware
+
+![koffer](koffer.jpg)
 
 | Koffer | Edison | Platypus | Breakout | Batterie | Kabel | Display | Goodfet | LED | Notizen           |
 | ------ | ------ | -------- | -------- | -------- | ----- | ------- | ------- | --- | ----------------- |
