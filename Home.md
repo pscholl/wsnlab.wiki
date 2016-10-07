@@ -7,7 +7,7 @@ The project goal of this course is to build a Distributed Pixel Network (DisPixN
 with some tools for the wsnlab: https://github.com/sboettcher/edirepo
 and a few more: http://alextgalileo.altervista.org/index.html
 
-Simply add these lines to /etc/pkg/base-feeds.conf:
+Create a file /etc/opkg/wsnlab.conf with this content:
 
     src/gz all http://repo.opkg.net/edison/repo/all                
     src/gz edison http://repo.opkg.net/edison/repo/edison          
