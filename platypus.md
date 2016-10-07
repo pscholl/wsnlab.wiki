@@ -11,7 +11,9 @@
 
 ![platypus_schematic](platypus_sch_small.png)
 
-Note: In order to use the interrupt functionalities of the sensors, you may have to solder connections at the interrupt jumpers (J_IMU, J_BAT, J_ALS).
+**Note:** In order to use the interrupt functionalities of the sensors, you may have to solder connections at the interrupt jumpers (J_IMU, J_BAT, J_ALS).
+
+**Note:** Since we have changed the platypus board schematics multiple times throughout development, some boards may use a different I2C bus than others. If the sensors on your board don't work, try bus 6 instead of bus 1!
 
 ## Testing the sensors
 There is a script that automatically tests all attached sensors that might help you to debug particular problems:  
@@ -71,13 +73,15 @@ compile the program with:
 ## Getting started with the IMU
 Make yourself familiar with the IMU [datasheet](http://43zrtwysvxb2gf29r5o0athu.wpengine.netdna-cdn.com/wp-content/uploads/2015/02/MPU-9250-Datasheet.pdf) and especially the [register map](http://43zrtwysvxb2gf29r5o0athu.wpengine.netdna-cdn.com/wp-content/uploads/2015/02/MPU-9250-Register-Map.pdf)!
 
+**Note:** Since we have changed the platypus board schematics multiple times throughout development, some boards may use a different I2C bus than others. If the sensors on your board don't work, try bus 6 instead of bus 1!
+
 Some example C code that uses [mraa](http://iotdk.intel.com/docs/master/mraa/) to reset the IMU and read the current accelerometer values:
 
     #include "mraa.h"
 
     int main (int argc, const char* argv[]) {
         // init i2c comms
-        mraa_i2c_context i2c = mraa_i2c_init(1);
+        mraa_i2c_context i2c = mraa_i2c_init(1); // i2c bus 1
         mraa_i2c_address(i2c, 0x68);
         uint8_t rx_tx_buf[2];
 
@@ -119,4 +123,6 @@ Some example C code that uses [mraa](http://iotdk.intel.com/docs/master/mraa/) t
         return 0;
     }
 
-Compile with `gcc -lmraa imutest.c -o imutest`.
+Compile with `gcc -lmraa imutest.c -o imutest`.  
+
+Code for the other sensors will work very similar to this, just look up the datasheets.
