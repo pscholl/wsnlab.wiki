@@ -12,8 +12,7 @@
 First off, some useful links:
 * [Breakout Board Hardware Guide](http://www.intel.com/support/edison/sb/CS-035252.htm)
 * [Intel<sup>&reg;</sup> Edison Downloads](https://software.intel.com/en-us/iot/hardware/edison/downloads)
-* [Edison Yocto release 2.1 direct link](http://downloadmirror.intel.com/25384/eng/edison-iotdk-image-280915.zip)
-* [2.1 release notes](http://www.intel.com/support/edison/sb/CS-035253.htm) (includes a list of known bugs, and some tips for resolved issues)
+* [Latest Edison Yocto release direct link](https://software.intel.com/edison-image/latest)
 * [MRAA main page](https://github.com/intel-iot-devkit/mraa) and [Edison specifics](https://github.com/intel-iot-devkit/mraa/blob/master/docs/edison.md) (includes breakout pin table)
 * [OPKG reference](https://wiki.openwrt.org/doc/techref/opkg)
 * [Edison Developer Forums](https://communities.intel.com/community/tech/edison/content)
@@ -23,7 +22,7 @@ First off, some useful links:
 ## 2. Installation
 The standard Intel<sup>&reg;</sup> Edison we use in the ES group currently runs with the latest prebuilt Yocto release image provided by Intel<sup>&reg;</sup>. The [Yocto Project](https://www.yoctoproject.org/about) build system can be used to create an embedded Linux for the Edison with e.g. a custom kernel, preinstalled packages and configurations, device drivers, partitioning, etc.  
 However the image provided by Intel<sup>&reg;</sup> is more than sufficient for most applications and is easily installed and ready-to-go.  
-You may also try the [Ubilinux](http://www.emutexlabs.com/ubilinux) distribution for the Edison, but the rest of this guide assumes you want to use the Yocto image. (see also [here](https://github.com/pscholl/wsnlab/wiki/Ubilinux-OS-for-Edison))  
+You may also try the [Ubilinux](http://www.emutexlabs.com/ubilinux) distribution for the Edison, but the rest of this guide assumes you want to use the Yocto image. (see also [here](https://github.com/pscholl/wsnlab/wiki/Ubilinux-OS-for-Edison)) Edit: Ubilinux for Edison was discontinued, i.e. it will not be updated anymore!  
 It also assumes you use a linux system as your host PC.
 If you are using Windows, you can follow [this guide](https://software.intel.com/en-us/get-started-edison-windows-step1#minibreakout), and ignore the IDE parts if you are not interested.
 
