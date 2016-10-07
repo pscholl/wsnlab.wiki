@@ -6,7 +6,7 @@ The project goal of this course is to build a Distributed Pixel Network (DisPixN
 
 with some tools for the wsnlab: https://github.com/sboettcher/edirepo
 
-Create a file /etc/opkg/wsnlab.conf with this content:
+Create a file /etc/opkg/wsnlab.conf on your edison with this content:
 
     src/gz edirepo https://github.com/sboettcher/edirepo/raw/master
 
