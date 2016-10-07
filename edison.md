@@ -61,7 +61,8 @@ Add
     src/gz at_edison http://repo.opkg.net/edison/repo/edison
     src/gz at_core2-32 http://repo.opkg.net/edison/repo/core2-32
 
-to your `base-feeds.conf` and run `opkg update`.
+to your `base-feeds.conf` and run `opkg update`.  
+**NOTE: This is not necessary anymore with newer Yocto versions (3.5+)!** The preconfigured Intel repo was updated with a lot of these packages. Add these repos only if you need newer versions of packages, eg. boost-1.60.
 
 Additionally we have started maintaining a [package repository](https://github.com/sboettcher/edirepo) of our own, where we can add or own software binaries or prebuilt software packages that might not be available elsewhere.  
 Add
