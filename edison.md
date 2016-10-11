@@ -48,31 +48,18 @@ The current Yocto distribution uses the [opkg](https://wiki.openwrt.org/doc/tech
     opkg update
     opkg install <pkg>
     opkg remove <pkg>
+    opkg list | grep <search>
 
 The current Yocto image comes preconfigured with many useful packages and a basic package repository. For a lot of other packages however additional sources must be configured. This can be done via the user package sources file
 
     /etc/opkg/base-feeds.conf
 
-where each line represents an additional source for opkg to look for packages. A good source for a lot of useful software is [AlexT's Edison repo](http://alextgalileo.altervista.org/edison-package-repo-configuration-instructions.html).  
-Add
-
-    src/gz at_all http://repo.opkg.net/edison/repo/all
-    src/gz at_edison http://repo.opkg.net/edison/repo/edison
-    src/gz at_core2-32 http://repo.opkg.net/edison/repo/core2-32
-
-to your `base-feeds.conf` and run `opkg update`.  
-**NOTE: This is not necessary anymore with newer Yocto versions (3.5+)!** The preconfigured Intel repo was updated with a lot of these packages. Add these repos only if you need newer versions of packages, eg. boost-1.60.
-
-Additionally we have started maintaining a [package repository](https://github.com/sboettcher/edirepo) of our own, where we can add or own software binaries or prebuilt software packages that might not be available elsewhere.  
+where each line represents an additional source for opkg to look for packages. We have started maintaining a [package repository](https://github.com/sboettcher/edirepo) of our own, where we can add or own software binaries or prebuilt software packages that might not be available elsewhere.  
 Add
 
     src/gz sb_edirepo https://github.com/sboettcher/edirepo/raw/master
 
 to your `base-feeds.conf` and run `opkg update`.
-
-Finally, a useful command to search for software packages is to grep on the list of available packages:
-
-    opkg list | grep <search>
 
 
 
@@ -87,6 +74,17 @@ For some example code, see the [platypus](https://github.com/pscholl/wsnlab/wiki
 
 
 ## 5. Tips and Tricks
+### Additional Software
+A good source for a lot of useful software is [AlexT's Edison repo](http://alextgalileo.altervista.org/edison-package-repo-configuration-instructions.html).  
+Add
+
+    src/gz at_all http://repo.opkg.net/edison/repo/all
+    src/gz at_edison http://repo.opkg.net/edison/repo/edison
+    src/gz at_core2-32 http://repo.opkg.net/edison/repo/core2-32
+
+to your `base-feeds.conf` and run `opkg update`.  
+**NOTE: This may not be necessary anymore with newer Yocto versions (3.5+)!** The preconfigured Intel repo was updated with a lot of these packages. Add these repos only if you need newer versions of packages, eg. boost-1.60.
+
 ### Autostart Service
 The Yocto distribution uses [systemd](http://freedesktop.org/wiki/Software/systemd/) to handle services and autostart scripts. To start any kind of executable or script on boot, you need to create a service file in `/lib/systemd/system`, update the daemon and enable the service. (see [here](https://wiki.archlinux.org/index.php/systemd) for more)  
 
