@@ -20,7 +20,7 @@ There is a script that automatically tests all attached sensors that might help 
 setup according to [edison/package-control](https://github.com/pscholl/wsnlab/wiki/edison#3-package-control), then
 
     opkg update
-    opkg install platypus-test
+    opkg install wsnlab
     platypus-test
 
 ## Getting started with the display
