@@ -60,15 +60,13 @@ In a directory structure like this:
     - [name]/
       - GrLib/
       - LcdDriver/
-      [name].c
+      - include/
+      - lib/
+      [name].cpp
 
 compile the program with:
 
-    gcc [flags] -c [name].c
-    gcc [flags] -o [name] [name].o [all c files used]
-
-    gcc -IGrLib/grlib -ILcdDriver -lmraa -c dsptest.c
-    gcc -IGrLib/grlib -ILcdDriver -lmraa -o dsptest dsptest.o LcdDriver/LcdDriver.c LcdDriver/Sharp128x128.c GrLib/fonts/fontfixed6x8.c GrLib/grlib/context.c GrLib/grlib/display.c GrLib/grlib/line.c GrLib/grlib/circle.c GrLib/grlib/string.c
+    g++ -IGrLib/grlib -ILcdDriver -Iinclude -Llib -lmraa -lGrLib -lLcdDriver -lplatypus -o [name] [name].cpp 
 
 ## Getting started with the IMU
 Make yourself familiar with the IMU [datasheet](http://43zrtwysvxb2gf29r5o0athu.wpengine.netdna-cdn.com/wp-content/uploads/2015/02/MPU-9250-Datasheet.pdf) and especially the [register map](http://43zrtwysvxb2gf29r5o0athu.wpengine.netdna-cdn.com/wp-content/uploads/2015/02/MPU-9250-Register-Map.pdf)!
